@@ -1,32 +1,28 @@
 # Bonjour, vous pouvez m'appeler Lenz!
 
-**Étudiant en génie aérospatial · Je code des outils de simulation et d'analyse de données en Python.**
+J'étudie en génie aérospatial et j'aime comprendre les choses en les simulant. Quand une équation m'intrigue, je finis presque toujours par écrire un petit programme pour voir ce qu'elle fait vraiment. Ces projets sont nés comme ça.
 
-> *EN — Aerospace engineering student building simulation and data-analysis tools in Python. Bilingual French / English, based in Québec.*
+*I'm an aerospace engineering student in Québec. I build simulation and data tools in Python, and I'm comfortable working in French or English.*
 
----
+## Mes projets
 
-## 🚀 Projets
+**[Simulateur de trajectoire de fusée](https://github.com/zito7/rocket-trajectory-sim)** · [démo](https://rocket-trajectory-sim-n2nvfyubs9hxvbgfjhysd7.streamlit.app/)\
+Une fusée à plusieurs étages qui décolle d'une Terre ronde et en rotation, avec une vraie atmosphère et une traînée qui change avec le Mach. Pour savoir si mes résultats tenaient la route, je les ai comparés au V-2 de 1944 : la portée et l'apogée tombent dans les valeurs publiées.
 
-| Projet | Description | Stack | Statut |
-|---|---|---|---|
-| **[Simulateur de trajectoire de fusée](https://github.com/zito7/rocket-trajectory-sim)** | Fusée multi-étages sur Terre sphérique en rotation : atmosphère ISA, traînée C_D(Mach), séparation d'étages, virage gravitationnel. Validé contre des solutions analytiques et le V-2 historique. **[▶️ Démo](https://rocket-trajectory-sim-n2nvfyubs9hxvbgfjhysd7.streamlit.app/)** | NumPy · SciPy (`solve_ivp`) · Plotly · Streamlit | ✅ En ligne |
-| **[Outil de mécanique orbitale](https://github.com/zito7/orbital-mechanics-tool)** | Suivi de satellites en temps réel (TLE CelesTrak, SGP4), passages au-dessus de Montréal, transferts de Hohmann et bi-elliptiques, coût en Δv selon le pas de tir. Validé contre Skyfield. **[▶️ Démo](https://orbital-mechanics-tool-5thqh2q8wqzzz3ajuciaem.streamlit.app/)** | `sgp4` · NumPy · SciPy · Plotly · Streamlit | ✅ En ligne |
-| **[Simulateur de drone : PID vs LQR](https://github.com/zito7/drone-control-pid-lqr)** | Quadrirotor non linéaire, PID en cascade, LQR et LQI comparés sous vent et rafales, saturation des rotors, commande à 200 Hz, animation. Validé contre des solutions analytiques. **[▶️ Démo](https://drone-control-pid-lqr-bqu2n7ak5gog33yfndbhxn.streamlit.app/)** | NumPy · SciPy · Plotly · Streamlit | ✅ En ligne |
-| **[Détection de fraude transactionnelle](https://github.com/zito7/fraud-detection-pipeline)** | Pipeline de bout en bout : variables sans fuite, gradient boosting + Isolation Forest, seuil choisi par les coûts (−97 %), explication de chaque alerte, dérive (PSI), API FastAPI dans Docker. **[▶️ Démo](https://fraud-detection-pipeline-auvpfh6digbhodbctdesqe.streamlit.app/)** | pandas · scikit-learn · FastAPI · Docker · Streamlit | ✅ En ligne |
+**[Outil de mécanique orbitale](https://github.com/zito7/orbital-mechanics-tool)** · [démo](https://orbital-mechanics-tool-5thqh2q8wqzzz3ajuciaem.streamlit.app/)\
+Où est l'ISS en ce moment, et quand passera-t-elle au-dessus de Montréal? L'outil répond à ces questions à partir des données de CelesTrak, et il calcule aussi des transferts d'orbite. C'est en comparant mes calculs à Skyfield que j'ai trouvé un bug de 24° dans mes prédictions de passage.
 
-Les trois premiers projets forment une suite : **trajectoire → orbite → contrôle**. Le quatrième montre l'autre versant : données, apprentissage automatique et mise en production.
+**[Drone : PID contre LQR](https://github.com/zito7/drone-control-pid-lqr)** · [démo](https://drone-control-pid-lqr-bqu2n7ak5gog33yfndbhxn.streamlit.app/)\
+Trois façons de stabiliser un drone dans le vent, qu'on regarde voler côte à côte. Le LQR est le plus rapide, mais sans action intégrale il ne compense jamais un vent constant. Le voir à l'écran m'a plus appris que mes notes de cours.
 
-## 🧰 Outils
+**[Détection de fraude](https://github.com/zito7/fraud-detection-pipeline)** · [démo](https://fraud-detection-pipeline-auvpfh6digbhodbctdesqe.streamlit.app/)\
+J'ai voulu sortir de la physique. Ce projet suit une transaction de bout en bout : les variables, le modèle, le seuil de blocage fixé selon ce que coûte chaque erreur, l'explication de l'alerte, puis une API qui roule dans Docker.
 
-**Langages :** Python  
-**Calcul scientifique et données :** NumPy, SciPy, pandas, scikit-learn  
-**Visualisation :** Matplotlib, Plotly, Streamlit  
-**Ingénierie logicielle :** Git, pytest, GitHub Actions, Docker, FastAPI
+Les trois premiers vont ensemble : une fusée monte, elle se met en orbite, puis il faut contrôler un engin. Le dernier montre ce que je sais faire du côté des données.
 
-## ✅ Ce que chaque projet contient
+## Avec quoi je travaille
 
-- Une structure propre (`src/`, `tests/`, `pyproject.toml`)
-- Des tests `pytest` exécutés par GitHub Actions
-- Un README avec capture ou GIF, les équations utilisées et les choix techniques expliqués
-- Une démo en ligne (Streamlit Cloud ou Hugging Face Spaces)
+Python au quotidien : NumPy, SciPy, pandas, scikit-learn, Matplotlib, Plotly et Streamlit.
+Pour que ça reste propre : Git, pytest, GitHub Actions, Docker et FastAPI.
+
+Chaque projet a ses tests, une démo en ligne et un README qui explique les équations et les choix que j'ai faits, y compris ce qui n'a pas marché du premier coup.

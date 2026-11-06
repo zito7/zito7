@@ -1,0 +1,32 @@
+# Bonjour, je suis zito7 👋
+
+**Étudiant en génie aérospatial · Je code des outils de simulation et d'analyse de données en Python.**
+
+> *EN — Aerospace engineering student building simulation and data-analysis tools in Python. Bilingual French / English, based in Québec.*
+
+---
+
+## 🚀 Projets
+
+| Projet | Description | Stack | Statut |
+|---|---|---|---|
+| **Simulateur de trajectoire de fusée** | Poussée variable, masse décroissante, traînée selon l'atmosphère standard (ISA), séparation d'étages, comparaison avec des données réelles et interface Streamlit. | NumPy · SciPy (`solve_ivp`) · Plotly · Streamlit | 🛠️ En cours |
+| **Outil de mécanique orbitale** | Suivi de l'ISS en temps réel à partir des TLE de CelesTrak, transferts de Hohmann, prédiction des passages au-dessus de Montréal. | `skyfield` / `sgp4` · Plotly · Streamlit | 📋 Prévu |
+| **Simulateur de drone : PID vs LQR** | Dynamique 2D/3D, contrôleur PID, perturbations (vent), graphiques de réponse, puis comparaison avec un contrôleur LQR. | NumPy · SciPy · Matplotlib · `pygame` | 📋 Prévu |
+| **Détection d'anomalies** | Pipeline reproductible (nettoyage, entraînement, évaluation) sur un jeu de données public, API qui renvoie un score de risque. | pandas · scikit-learn · FastAPI · Docker | 📋 Prévu |
+
+Les trois premiers projets forment une suite : **trajectoire → orbite → contrôle**.
+
+## 🧰 Outils
+
+**Langages :** Python  
+**Calcul scientifique :** NumPy, SciPy, pandas, scikit-learn  
+**Visualisation :** Matplotlib, Plotly, Streamlit  
+**Ingénierie logicielle :** Git, pytest, GitHub Actions, Docker, FastAPI
+
+## ✅ Ce que chaque projet contient
+
+- Une structure propre (`src/`, `tests/`, `pyproject.toml`)
+- Des tests `pytest` exécutés par GitHub Actions
+- Un README avec capture ou GIF, les équations utilisées et les choix techniques expliqués
+- Une démo en ligne (Streamlit Cloud ou Hugging Face Spaces)

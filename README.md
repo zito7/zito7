@@ -22,7 +22,7 @@ Les trois premiers vont ensemble : une fusée monte, elle se met en orbite, puis
 
 ## Avec quoi je travaille
 
-Python au quotidien : NumPy, SciPy, pandas, scikit-learn, Matplotlib, Plotly et Streamlit.
+Python au quotidien : NumPy, SciPy, pandas, scikit-learn, Matplotlib, Plotly et Streamlit.\
 Pour que ça reste propre : Git, pytest, GitHub Actions, Docker et FastAPI.
 
 Chaque projet a ses tests, une démo en ligne et un README qui explique les équations et les choix que j'ai faits, y compris ce qui n'a pas marché du premier coup.

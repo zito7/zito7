@@ -10,7 +10,7 @@
 
 | Projet | Description | Stack | Statut |
 |---|---|---|---|
-| **[Simulateur de trajectoire de fusée](https://github.com/zito7/rocket-trajectory-sim)** | Poussée variable, masse décroissante, traînée selon l'atmosphère standard (ISA), séparation d'étages, comparaison avec des données réelles et interface Streamlit. | NumPy · SciPy (`solve_ivp`) · Plotly · Streamlit | 🛠️ En cours |
+| **[Simulateur de trajectoire de fusée](https://github.com/zito7/rocket-trajectory-sim)** | Fusée multi-étages sur Terre sphérique en rotation : atmosphère ISA, traînée C_D(Mach), séparation d'étages, virage gravitationnel. Validé contre des solutions analytiques. **[▶️ Démo](https://rocket-trajectory-sim-n2nvfyubs9hxvbgfjhysd7.streamlit.app/)** | NumPy · SciPy (`solve_ivp`) · Plotly · Streamlit | ✅ En ligne |
 | **Outil de mécanique orbitale** | Suivi de l'ISS en temps réel à partir des TLE de CelesTrak, transferts de Hohmann, prédiction des passages au-dessus de Montréal. | `skyfield` / `sgp4` · Plotly · Streamlit | 📋 Prévu |
 | **Simulateur de drone : PID vs LQR** | Dynamique 2D/3D, contrôleur PID, perturbations (vent), graphiques de réponse, puis comparaison avec un contrôleur LQR. | NumPy · SciPy · Matplotlib · `pygame` | 📋 Prévu |
 | **Détection d'anomalies** | Pipeline reproductible (nettoyage, entraînement, évaluation) sur un jeu de données public, API qui renvoie un score de risque. | pandas · scikit-learn · FastAPI · Docker | 📋 Prévu |

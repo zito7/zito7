@@ -12,7 +12,7 @@
 |---|---|---|---|
 | **[Simulateur de trajectoire de fusée](https://github.com/zito7/rocket-trajectory-sim)** | Fusée multi-étages sur Terre sphérique en rotation : atmosphère ISA, traînée C_D(Mach), séparation d'étages, virage gravitationnel. Validé contre des solutions analytiques et le V-2 historique. **[▶️ Démo](https://rocket-trajectory-sim-n2nvfyubs9hxvbgfjhysd7.streamlit.app/)** | NumPy · SciPy (`solve_ivp`) · Plotly · Streamlit | ✅ En ligne |
 | **[Outil de mécanique orbitale](https://github.com/zito7/orbital-mechanics-tool)** | Suivi de satellites en temps réel (TLE CelesTrak, SGP4), passages au-dessus de Montréal, transferts de Hohmann et bi-elliptiques, coût en Δv selon le pas de tir. Validé contre Skyfield. **[▶️ Démo](https://orbital-mechanics-tool-5thqh2q8wqzzz3ajuciaem.streamlit.app/)** | `sgp4` · NumPy · SciPy · Plotly · Streamlit | ✅ En ligne |
-| **Simulateur de drone : PID vs LQR** | Dynamique 2D/3D, contrôleur PID, perturbations (vent), graphiques de réponse, puis comparaison avec un contrôleur LQR. | NumPy · SciPy · Matplotlib · `pygame` | 📋 Prévu |
+| **[Simulateur de drone : PID vs LQR](https://github.com/zito7/drone-control-pid-lqr)** | Quadrirotor non linéaire, PID en cascade, LQR et LQI comparés sous vent et rafales, saturation des rotors, commande à 200 Hz, animation. Validé contre des solutions analytiques. | NumPy · SciPy · Plotly · Streamlit | 🛠️ En cours |
 | **Détection d'anomalies** | Pipeline reproductible (nettoyage, entraînement, évaluation) sur un jeu de données public, API qui renvoie un score de risque. | pandas · scikit-learn · FastAPI · Docker | 📋 Prévu |
 
 Les trois premiers projets forment une suite : **trajectoire → orbite → contrôle**.

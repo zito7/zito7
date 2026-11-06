@@ -1,4 +1,4 @@
-# Bonjour, je suis zito7 👋
+# Bonjour, vous pouvez m'appeler Lenz!
 
 **Étudiant en génie aérospatial · Je code des outils de simulation et d'analyse de données en Python.**
 

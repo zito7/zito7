@@ -1,4 +1,4 @@
-# Bonjour, vous pouvez m'appeler Lenz!
+# Salut, tu peux m'appeler Lenz!
 
 J'étudie en génie aérospatial et j'aime comprendre les choses en les simulant. Quand une équation m'intrigue, je finis presque toujours par écrire un petit programme pour voir ce qu'elle fait vraiment. Ces projets sont nés comme ça.
 

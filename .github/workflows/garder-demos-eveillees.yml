@@ -1,0 +1,63 @@
+# Garde mes démos Streamlit éveillées.
+# Streamlit Community Cloud endort une application après 12 h sans visite.
+# Toutes les 6 heures, ce robot ouvre chaque démo dans un vrai navigateur
+# et clique sur « Yes, get this app back up! » si elle dort.
+
+name: Garder les démos éveillées
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # toutes les 6 heures (heure UTC)
+  workflow_dispatch:          # bouton « Run workflow » pour le lancer à la main
+
+jobs:
+  reveil:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer Playwright
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Visiter les démos
+        shell: python
+        run: |
+          import sys
+          from playwright.sync_api import sync_playwright
+
+          DEMOS = [
+              "https://rocket-trajectory-sim-n2nvfyubs9hxvbgfjhysd7.streamlit.app/",
+              "https://lenzjoseph.streamlit.app/",
+              "https://drone-control-pid-lqr-bqu2n7ak5gog33yfndbhxn.streamlit.app/",
+              "https://fraud-detection-pipeline-auvpfh6digbhodbctdesqe.streamlit.app/",
+          ]
+
+          echecs = []
+          with sync_playwright() as pw:
+              navigateur = pw.chromium.launch()
+              for url in DEMOS:
+                  page = navigateur.new_page()
+                  try:
+                      page.goto(url, wait_until="domcontentloaded", timeout=60_000)
+                      page.wait_for_timeout(8_000)
+                      bouton = page.get_by_role("button", name="Yes, get this app back up!")
+                      if bouton.count() > 0:
+                          bouton.first.click()
+                          print(f"RÉVEILLÉE  {url}")
+                          page.wait_for_timeout(60_000)  # laisse l'app redémarrer
+                      else:
+                          print(f"DÉJÀ ÉVEILLÉE  {url}")
+                  except Exception as erreur:
+                      print(f"ÉCHEC  {url} : {erreur}")
+                      echecs.append(url)
+                  finally:
+                      page.close()
+              navigateur.close()
+
+          if echecs:
+              sys.exit(f"{len(echecs)} démo(s) n'ont pas répondu")

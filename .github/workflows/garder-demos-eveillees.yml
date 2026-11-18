@@ -31,9 +31,9 @@ jobs:
           from playwright.sync_api import sync_playwright
 
           DEMOS = [
-              "https://rocket-trajectory-sim-cem3xagfewbmwjiocfbr65.streamlit.app/",
+              "https://rocket-trajectory-sim.streamlit.app/",
               "https://lenzjoseph.streamlit.app/",
-              "https://drone-control-pid-lqr-pkytqtyhknw7qy5otfxgrl.streamlit.app/",
+              "https://drone-control-pid-lqr.streamlit.app/",
               "https://fraud-detection-pipeline-auvpfh6digbhodbctdesqe.streamlit.app/",
           ]
 

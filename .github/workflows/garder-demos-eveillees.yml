@@ -31,15 +31,16 @@ jobs:
           from playwright.sync_api import sync_playwright
 
           DEMOS = [
-              "https://lenzjoseph.streamlit.app/",
               "https://fraud-detection-pipeline-auvpfh6digbhodbctdesqe.streamlit.app/",
           ]
-          # Les démos Haïti, jumeau de fusée et drone tournent maintenant dans le navigateur
+          # Mes 4 démos de portfolio tournent maintenant dans le navigateur
           # (stlite + GitHub Pages) : pas de serveur, donc rien à réveiller. On vérifie juste
           # qu'elles répondent.
           PAGES = [
               "https://zito7.github.io/haiti-drone-relief/",
               "https://zito7.github.io/rocket-digital-twin/",
+              "https://zito7.github.io/drone-control-pid-lqr/",
+              "https://zito7.github.io/orbital-mechanics-tool/",
           ]
 
           echecs = []

@@ -31,10 +31,15 @@ jobs:
           from playwright.sync_api import sync_playwright
 
           DEMOS = [
-              "https://rocket-trajectory-sim.streamlit.app/",
               "https://lenzjoseph.streamlit.app/",
-              "https://drone-control-pid-lqr.streamlit.app/",
               "https://fraud-detection-pipeline-auvpfh6digbhodbctdesqe.streamlit.app/",
+          ]
+          # Les démos Haïti, jumeau de fusée et drone tournent maintenant dans le navigateur
+          # (stlite + GitHub Pages) : pas de serveur, donc rien à réveiller. On vérifie juste
+          # qu'elles répondent.
+          PAGES = [
+              "https://zito7.github.io/haiti-drone-relief/",
+              "https://zito7.github.io/rocket-digital-twin/",
           ]
 
           echecs = []
@@ -52,6 +57,10 @@ jobs:
                           page.wait_for_timeout(60_000)  # laisse l'app redémarrer
                       else:
                           print(f"DÉJÀ ÉVEILLÉE  {url}")
+                      # Réveillée, c'est bien. Qui marche, c'est mieux : on traque le « Oh no. »
+                      if page.get_by_text("Error running app").count() > 0:
+                          print(f"EN PANNE  {url} : « Error running app », va voir Manage app")
+                          echecs.append(url)
                   except Exception as erreur:
                       print(f"ÉCHEC  {url} : {erreur}")
                       echecs.append(url)
@@ -59,5 +68,17 @@ jobs:
                       page.close()
               navigateur.close()
 
+          import urllib.request
+          for url in PAGES:
+              try:
+                  code = urllib.request.urlopen(url, timeout=30).status
+                  print(f"EN LIGNE  {url}" if code == 200 else f"ÉCHEC  {url} : HTTP {code}")
+                  if code != 200:
+                      echecs.append(url)
+              except Exception as erreur:
+                  print(f"ÉCHEC  {url} : {erreur}")
+                  echecs.append(url)
+
+          # Un échec fait rougir le workflow, et GitHub t'envoie un courriel. Exactement le but.
           if echecs:
               sys.exit(f"{len(echecs)} démo(s) n'ont pas répondu")
